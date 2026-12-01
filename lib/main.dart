@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Katika World',
       theme: ThemeData(
-        fontFamily: "maa",
+      //fontFamily: 'maa',
         colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 183, 58, 131)),
       ),
       home: const MyHomePage(title: 'Katika Shop'),
@@ -50,8 +50,11 @@ class _MyHomePageState extends State<MyHomePage> {
         children: [
           Text('Katika Shop',
           style: TextStyle(fontFamily: "maa", fontSize: 50, fontWeight: FontWeight.bold, backgroundColor: Color.fromARGB(255, 244, 198, 233),  fontStyle: FontStyle.italic, color: Color.fromARGB(255, 193, 58, 144)),),
+          Image.asset('assets/lisa.PNG', height: 200),
           priceTextField("price per time", price),
+          SizedBox(height: 20),
           priceTextField("amount of time", amount),
+          SizedBox(height: 20),
           calculateButton(),
           showTotalText(),
           priceTextField("get money", change),
@@ -80,10 +83,12 @@ class _MyHomePageState extends State<MyHomePage> {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: TextField(
+        style: TextStyle(fontFamily: 'maa'),
         controller: control,
         decoration: InputDecoration(
           border: OutlineInputBorder(),
           labelText: 'price per time',
+          labelStyle: TextStyle(fontFamily: 'maa'),
         ),
       ),
     );
