@@ -41,15 +41,28 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    List mydata = ['apple', 'banana', 'papaya'];
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-      body: Column(
+      body: ListView(
         children: [
-          Text('Katika Shop',
-          style: TextStyle(fontFamily: "maa", fontSize: 50, fontWeight: FontWeight.bold, backgroundColor: Color.fromARGB(255, 244, 198, 233),  fontStyle: FontStyle.italic, color: Color.fromARGB(255, 193, 58, 144)),),
+          Center(
+            child: Text(
+              'Katika Shop',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: "maa",
+                fontSize: 50,
+                fontWeight: FontWeight.bold,
+                backgroundColor: Color.fromARGB(255, 244, 198, 233),
+                fontStyle: FontStyle.italic,
+                color: Color.fromARGB(255, 193, 58, 144),
+              ),
+            ),
+          ),
           Image.asset('assets/lisa.PNG', height: 200),
           priceTextField("price per time", price),
           SizedBox(height: 20),
@@ -60,6 +73,27 @@ class _MyHomePageState extends State<MyHomePage> {
           priceTextField("get money", change),
           calculateChangeButton(),
           showChangeText(),
+
+          //activity 6 List tile
+          ListTile(
+            onTap: () {},
+            leading: Icon(Icons.map),
+            title: Text(mydata[0]),
+          ),
+          Text("Hello List tile"),
+          Icon(Icons.movie),
+          ListTile(
+            onTap: () {},
+            leading: Icon(Icons.phone),
+            title: Text(mydata[1]),
+          ),
+          ListTile(
+            onTap: () {},
+            leading: FlutterLogo(),
+            title: Text(mydata[2]),
+            subtitle: Text("Hello AJ"),
+            trailing: Icon(Icons.delete, color: Colors.red),
+          ),
           /*Padding(
             padding: const EdgeInsets.all(8.0),
             child: priceTextField("price per time"),
