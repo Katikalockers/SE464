@@ -1,15 +1,17 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 
-class MyWidget extends StatefulWidget {
-  const new({super.key});
+class DetailsPage extends StatefulWidget {
+  const DetailsPage({ Key? key }) : super (key: key);
 
   @override
-  State<MyWidget> createState() => _MyWidgetState();
+  _DetailsPageState createState() => _DetailsPageState();
 }
 
-class _MyWidgetState extends State<MyWidget> {
+class _DetailsPageState extends State<DetailsPage> {
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Container(
+      child: Text("Details Page"),
+    ); // Container
   }
 }

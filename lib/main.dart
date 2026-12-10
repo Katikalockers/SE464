@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'details.dart';
 
 void main() {
   runApp(const MyApp());
@@ -74,7 +75,7 @@ class _MyHomePageState extends State<MyHomePage> {
           calculateChangeButton(),
           showChangeText(),
 
-          //activity 6 List tile
+          //activity 6 List tile : sliade 3
           ListTile(
             onTap: () {},
             leading: Icon(Icons.map),
@@ -94,20 +95,22 @@ class _MyHomePageState extends State<MyHomePage> {
             subtitle: Text("Hello AJ"),
             trailing: Icon(Icons.delete, color: Colors.red),
           ),
-          /*Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: priceTextField("price per time"),
+
+          // slide 9
+          ListView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemBuilder: (BuildContext context, int index) {
+              return ListTile(
+                leading: FlutterLogo(),
+                title: Text(mydata[index]),
+                onTap: () {
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => const DetailsPage()));
+                },
+              );
+            },
+            itemCount: mydata.length,
           ),
-          calculateButton(),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: priceTextField("amount of time"),
-          ),
-          ElevatedButton(onPressed: () {}, child: Text("Calculate Change")),
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: priceTextField("get money"),
-          ),*/
         ],
       )
     );
